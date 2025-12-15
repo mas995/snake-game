@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Snake</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <div class="title">🐍 Snake</div>
+                <div class="controls">
+                    Arrows/WASD to move · P to pause · Space to restart
+                </div>
+            </header>
+            <main>
+                <div class="board">
+                    <div class="hud">
+                        <div>
+                            Score: <span class="score" id="score">0</span>
+                        </div>
+                        <div class="btns">
+                            <button id="btn-pause" aria-label="Pause">
+                                Pause
+                            </button>
+                            <button id="btn-restart" aria-label="Restart">
+                                Restart
+                            </button>
+                                <button id="btn-settings" aria-controls="settings" aria-expanded="false">Settings</button>
+                        </div>
+                        </div>
+                            <div id="settings" class="settings" hidden>
+                            <label>
+                                Pattern
+                                <select id="patternSelect" aria-label="Maze Pattern">
+                                    <option value="none">None</option>
+                                    <option value="random" selected>Random</option>
+                                    <option value="border-box">Border Box</option>
+                                    <option value="cross">Cross</option>
+                                    <option value="maze-grid">Maze Grid</option>
+                                </select>
+                            </label>
+                            <label>
+                                Difficulty <span id="difficultyValue">3</span>
+                                <input id="difficultyRange" type="range" min="1" max="10" step="1" value="3" aria-label="Difficulty" />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="stage">
+                        <canvas
+                            id="game"
+                            width="560"
+                            height="560"
+                            aria-label="Snake game"></canvas>
+                        <div class="overlay" id="overlay" hidden>
+                            <div class="card">
+                                <div class="big" id="overlay-title">Paused</div>
+                                <h2 id="overlay-sub">Press P to continue</h2>
+                                <p>Space to restart</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer>Built with Canvas. Have fun!</footer>
+        </div>
+        <script src="game.js"></script>
+    </body>
+</html>

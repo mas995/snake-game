@@ -1,0 +1,80 @@
+:root {
+  --bg: #0f1220;
+  --panel: #171b2e;
+  --text: #e6e9ef;
+  --subtle: #8a90a6;
+  --snake: #41d392;
+  --snake-head: #35b67c;
+  --food: #ff5d73;
+  --obstacle: #c7aefc;
+  --grid: rgba(255, 255, 255, 0.06);
+  --accent: #7aa2ff;
+}
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(1200px 800px at 20% 10%, #171b2e 0%, #0f1220 60%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+.wrap {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+}
+header {
+  padding: 16px 20px 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.title { font-weight: 700; letter-spacing: 0.4px; }
+.controls { color: var(--subtle); font-size: 14px; }
+main { display: grid; place-items: center; padding: 12px 20px 24px 20px; }
+.board {
+  background: linear-gradient(180deg, #0f1324 0%, #0a0d1a 100%);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+  padding: 14px;
+}
+/* Keep HUD, stage, and settings aligned to canvas width */
+.board .hud, .board .stage, .board .settings { width: min(92vw, 560px); margin-left: auto; margin-right: auto; }
+canvas {
+  display: block;
+  width: min(92vw, 560px);
+  height: min(92vw, 560px);
+  image-rendering: pixelated;
+  border-radius: 10px;
+}
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding: 0 2px;
+  color: var(--subtle);
+  font-size: 14px;
+}
+.score { color: var(--text); font-weight: 600; }
+.hud > :first-child { flex: 1 1 auto; min-width: 140px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; flex: 0 0 auto; }
+button { background: var(--panel); color: var(--text); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer; }
+button:hover { border-color: rgba(255,255,255,0.18); }
+.settings { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin: 10px 2px 8px 2px; color: var(--subtle); font-size: 13px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; }
+.settings[hidden] { display: none; }
+.settings label { display: flex; gap: 8px; align-items: center; }
+.settings select, .settings input[type="range"] { accent-color: var(--accent); background: var(--panel); color: var(--text); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 6px 8px; }
+.settings input[type="range"] { padding: 0; border: none; width: 180px; }
+footer { text-align: center; color: var(--subtle); font-size: 13px; padding-bottom: 14px; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.overlay[hidden] { display: none !important; }
+.overlay .card { background: rgba(10,13,26,0.86); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px 18px; text-align: center; box-shadow: 0 8px 28px rgba(0,0,0,0.4); }
+.overlay h2 { margin: 6px 0 0 0; font-size: 20px; }
+.overlay p { margin: 8px 0 0 0; color: var(--subtle); font-size: 14px; }
+.overlay .big { font-size: 30px; font-weight: 800; color: var(--accent); }
+.stage { position: relative; }
